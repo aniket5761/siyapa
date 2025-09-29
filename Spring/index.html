@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Shaka Player DRM Stream</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/shaka-player/4.3.5/shaka-player.compiled.js"></script>
+  </head>
+  <body>
+    <h2 style="color: green;">Shaka Player Streaming Demo (Port 9090)</h2>
+    <video id="video" width="720" controls autoplay></video>
+
+    <script>
+      async function initApp() {
+        // Check for browser support
+        if (!shaka.Player.isBrowserSupported()) {
+          console.error('Browser not supported!');
+          return;
+        }
+
+        const video = document.getElementById('video');
+        const player = new shaka.Player(video);
+
+        // Listen for error events.
+        player.addEventListener('error', (e) => {
+          console.error('Error code', e.detail.code, 'object', e.detail);
+        });
+
+        // DRM Key
+        const drmKey = {
+          'clearkey': {
+            'keys': [
+              {
+                'keyId': 'ae7076b647133606b704d33e4cef5134',
+                'key': '810251515584cf71216d9a2d1ebf04bb'
+              }
+            ]
+          }
+        };
+
+        // Configure the player
+        await player.configure({ drm: drmKey });
+
+        // Load your manifest here
+        const manifestUri = "https://live-d-01-icc-we.akamaized.net/variant/v1blackout/vcg-01-d/DASH_DASH/Live/channel(vcg-01-ch-hd-02)/hdntl=exp=1750612802~acl=%2Fvariant%2Fv1blackout%2Fvcg-01-d%2F*~data=hdntl~hmac=928a0e1798b8f01a6e4433244127c800eace560993cbec6334168350eabb6794/manifest.mpd";
+
+        try {
+          await player.load(manifestUri);
+          console.log('The video has been loaded!');
+        } catch (e) {
+          console.error('Error loading video:', e);
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', initApp);
+    </script>
+  </body>
+</html>

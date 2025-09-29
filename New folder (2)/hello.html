@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DASH Player</title>
+    <script src="https://cdn.dashjs.org/latest/dash.all.min.js"></script>
+    <style>
+        video { width: 80%; max-width: 900px; margin: 20px auto; display: block; }
+    </style>
+</head>
+<body>
+    <video id="videoPlayer" controls></video>
+    <script>
+        // Your stream URL (replace %7C with |)
+        const url = "https://abgqjfuaaaaaaaammxanbeez3b24u.bed3ea7a98654b03ba5dae84f31b3b41.emt.cf.ww.aiv-cdn.net/pdx-nitro/live/clients/dash/enc/xli8lfop8h/out/v1/bc39a1fb1df5478ea60cfd6c69af2c43/cenc.mpd?|drmScheme=clearkey&drmLicense=6e3fb7256b2ef0f277da98d880257230:3cf28e133be3ee653e5cf60dba609e09";
+        
+        // Initialize player
+        const player = dashjs.MediaPlayer().create();
+        player.initialize(document.querySelector("#videoPlayer"), url, true);
+        
+        // Optional: Logging for debugging
+        player.on("error", (e) => console.error("Player error:", e));
+    </script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Shaka ClearKey Playback</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/shaka-player/4.3.5/shaka-player.compiled.js"></script>
+</head>
+<body>
+  <h2>ClearKey DASH Stream Playback</h2>
+  <video id="video" width="720" controls autoplay></video>
+
+  <script>
+    shaka.polyfill.installAll();
+
+    if (shaka.Player.isBrowserSupported()) {
+      initPlayer();
+    } else {
+      console.error('Shaka Player not supported on this browser.');
+    }
+
+    async function initPlayer() {
+      const manifestUri = "https://otte.live.fly.ww.aiv-cdn.net/pdx-nitro/live/clients/dash/enc/ivgvmzdlem/out/v1/2f808221f34945d4b1682712e13b5426/cenc.mpd";
+
+      const player = new shaka.Player(document.getElementById('video'));
+
+      player.configure({
+        drm: {
+          clearKeys: {
+            '4811508a9b3e58f52a57c70e2aa0a874': 'c70b165bbd30038116ddd28ef07966a8'
+          }
+        },
+        streaming: {
+          bufferingGoal: 60,
+          rebufferingGoal: 15
+        }
+      });
+
+      try {
+        await player.load(manifestUri);
+        console.log('The video has now been loaded!');
+      } catch (e) {
+        console.error('Error loading video:', e);
+      }
+    }
+  </script>
+</body>
+</html>
+
+

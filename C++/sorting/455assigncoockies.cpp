@@ -1,0 +1,22 @@
+#include<iostream>
+#include<vector>
+#include<algorithm>
+using namespace std;
+int findCintentChildren(vector<int>&g,vector<int>&s){
+    sort(g.begin(), g.end());
+    sort(s.begin(), s.end());
+    int count =0;
+    int i = 0;
+    int j = 0;
+    while(i<g.size() && j<s.size()){
+        if(s[j]>=g[i]){
+            count++;
+            i++;
+            j++;
+        }
+        else j++;
+    }
+}
+int main(){
+    
+}

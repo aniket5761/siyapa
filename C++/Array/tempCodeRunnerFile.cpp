@@ -1,0 +1,1 @@
+(smax<arr[i] && arr[i] != max)

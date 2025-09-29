@@ -1,0 +1,26 @@
+/*universal selector*/
+*{
+    font : 32;
+    color : red;
+    background-color: yellow;
+}
+
+
+/*id selector give id to each property in html file
+then go in normal way */
+/*
+<h1 id = "hello"> This is heading</h1>
+#hello{
+    color:red;
+}
+
+/* by giving class to html tags*/
+ 
+<p class = "class1">this is paragraph</p>
+<h1 class = "class1">this is heading</h1>
+
+.class1{
+    color : black;
+    font : 24;
+    background-color : yellow;
+}

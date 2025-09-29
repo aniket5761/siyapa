@@ -1,0 +1,18 @@
+nav{
+    height: 60px;
+    background-color: #0f1111;
+}
+button{
+    background-color: #f08804 ;
+}
+div{
+    background-color: black;  
+    color: azure; 
+}
+#hello{
+    color: #f08804;
+}
+a{
+    margin-right: 190px;
+    color: white;
+}
